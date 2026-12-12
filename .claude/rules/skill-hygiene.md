@@ -1,8 +1,8 @@
 ---
-triggers:
-  - "When editing skill files"
-  - "When running /reflect"
-  - "When promoting learnings"
+paths:
+  - ".claude/skills/**"
+  - ".claude/rules/**"
+  - "CLAUDE.md"
 ---
 
 # Skill Hygiene
@@ -21,7 +21,7 @@ triggers:
 ## Placement and Deduplication
 
 - **Before adding a rule to a project rules file, check `~/.claude/CLAUDE.md`** — if global CLAUDE.md already covers it, don't duplicate; copies drift independently.
-- **`CLAUDE.md` loads unconditionally every session; `.claude/rules/*.md` files are conditional** — they only load when `paths:` or `triggers:` match; critical always-on constraints belong in CLAUDE.md.
+- **`CLAUDE.md` loads unconditionally every session; `.claude/rules/*.md` files are conditional** — they load only when a file matching `paths:` is read (`triggers:` does not gate loading); critical always-on constraints belong in CLAUDE.md.
 - **Keep CLAUDE.md entries to one terse line** — constraints and tooling rules only; move verbose detail to `.scratch/` or dedicated docs.
 - **Distinguish structural from semantic duplication** — identical content across files may be necessary for each file's context; verify before trimming.
 

@@ -60,8 +60,22 @@ All app commands run via `podman exec gamebook-app <cmd>` — never on the host.
   - File reads for reference/research → Explore subagent
   - Any grep/find/rg/fd/search → Explore subagent
   - Bash commands expected to return >20 lines → subagent, return only relevant output
+- Subagents must run commands and show actual output; don't trust a summary alone — read the file or `git diff` before reporting complete
+- Cap subagent responses: report in under 150 words, full findings to `.scratch/<filename>.md`
+- Before parallelising subagents, map which files each modifies and sequence overlaps; agree shared definitions first; wait for each one explicitly, not collect-all
+- Any subagent prompt that creates commits, branches or PRs must include `.claude/skills/git-workflow/references/subagent-git.md` verbatim
 - **`/verify` dispatches a subagent** — spawn one immediately for all steps (tests, Playwright, screenshots, API probes); main thread reads report only; no exceptions
 - Use the `git-workflow` skill before any GitHub operation (issue creation, branching, PRs, merges)
 - Use `/new-feature` for new features — sequences grill-me → write-a-prd → stress-test → prd-to-issues → git-workflow
 - Skip `/brainstorming` — design refinement in this project happens through direct dialogue on proposed changes
 - Deletion friction (delete + recreate session to change stats) is deliberate — don't add edit-in-place shortcuts
+- Run `grill-me` in the main thread only; skip the written plan when grill-me and stress-test have closed ambiguity
+- Verify game-system-specific features end-to-end with that exact system — generic tests miss wrong per-system stat field names
+- `/pcc` is decision support only — recommend, then stop until the user directs
+- Get explicit approval before spawning a subagent to build exploratory or demo UI
+- Don't suggest removing the `git push --force` permission gate — rebase friction is accepted for safety
+- Don't add narrow permission allowlist entries for `cd ... && just` prompts — split into separate Bash calls
+- Long-running background tasks go on the main thread's background queue (Monitor/TaskOutput), not subagents
+- Analyse systematic failures before re-running expensive experiments
+- Spec files go in git-tracked `docs/`, not `.scratch/`; name handoffs `.scratch/{topic}_handoff_YYYY-MM-DD.md`; verify `.scratch/` docs against code before putting them in subagent prompts
+- Before treating a file as stale or removing a structure, check git history, hooks and compose files; if its purpose is unclear, file an issue first
