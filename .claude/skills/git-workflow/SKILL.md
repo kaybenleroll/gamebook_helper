@@ -47,6 +47,16 @@ Every issue MUST have 1 Priority + 1 Type + 1+ Area. Effort recommended. Use exa
 
 **Status:** `status: blocked` | `status: in-progress` | `status: needs-review`
 
+## Sequencing
+
+- Run `grill-me` before creating the issue. Use `/diagnose` first when the root cause is unknown.
+- During rapid iteration, defer issue creation and branching until exploration stabilises, then batch as one issue.
+- Before creating a bug issue, check whether an open PR already covers that code — fold the fix into that branch.
+- Include naturally symmetric features in the same PR.
+- Before starting the next task, confirm the previous PR is merged and main is clean.
+- After parallel subagent merges, pull main and verify the integrated state before the next round.
+- After subagent branch operations, check the working-directory state — branch switches affect the running dev server.
+
 ## Branch Conventions
 
 Pattern: `feature/issue-{number}-{description}`
@@ -136,7 +146,7 @@ Re-read files after a Git rename — cached content goes stale when a file is mo
 - Event-driven rules → `settings.json` hooks. Per-PR constraints (e.g. `Closes #N`) → CLAUDE.md, not memory.
 - Ask before committing when user signals ongoing work — phrasing like "we are going to work on them now" means staged changes are not ready; wait for an explicit commit signal.
 - Pull main before investigating merged PRs — working with stale local main creates false debugging paths.
-- Use `.claude/rules/` files (not skill triggers) for issue creation workflows — triggers fire only on user message content, not during autonomous mid-workflow operations; rules files load regardless of invocation path.
-- Keep label taxonomy in both `.claude/rules/subagent-git.md` AND `SKILL.md` — they serve different loading contexts; both must stay in sync to prevent drift in autonomous workflows.
+- Constraints needed during autonomous mid-workflow operations go in CLAUDE.md, not only in a skill — skill triggers fire on user message content.
+- Keep label taxonomy in both `references/subagent-git.md` AND `SKILL.md` — the reference is pasted into subagent prompts; keep them in sync.
 
 !`cat ${CLAUDE_SKILL_DIR}/learnings.md 2>/dev/null || true`

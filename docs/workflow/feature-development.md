@@ -116,7 +116,7 @@ Working directory must be clean. If not: `git stash -u`, create branch, `git sta
 
 Delegate each slice to a Sonnet subagent. Before parallelising subagents, map which files each touches — tasks modifying the same file must be sequenced.
 
-Every subagent that creates commits, branches, or PRs must receive the full contents of `.claude/rules/subagent-git.md` verbatim in its prompt. Subagents have no parent context and consistently miss `Closes #N`.
+Every subagent that creates commits, branches, or PRs must receive the full contents of `.claude/skills/git-workflow/references/subagent-git.md` verbatim in its prompt. Subagents have no parent context and consistently miss `Closes #N`.
 
 Project-specific test commands are defined in the project CLAUDE.md and `.claude/rules/`.
 
@@ -144,7 +144,7 @@ Create PR and stop. Do not auto-merge — the user tests manually before merging
 - `owner:` and `repo:` for the GitHub repository
 
 **For subagents that create commits, branches, or PRs:**
-- Include the full contents of `.claude/rules/subagent-git.md` verbatim before the task description
+- Include the full contents of `.claude/skills/git-workflow/references/subagent-git.md` verbatim before the task description
 
 **Response length discipline:**
 - Cap every subagent at 150 words in its return message
