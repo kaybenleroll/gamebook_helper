@@ -1,10 +1,3 @@
----
-triggers:
-  - "When spawning a subagent"
-  - "When creating a subagent prompt"
-  - "When delegating commit or PR work"
----
-
 # Subagent Git Briefing
 
 > Include this file verbatim in any subagent prompt that creates commits, branches, or pull requests.
