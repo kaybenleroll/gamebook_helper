@@ -54,7 +54,7 @@ Every issue MUST have 1 Priority + 1 Type + 1+ Area. Effort recommended. Use exa
 - Before creating a bug issue, check whether an open PR already covers that code — fold the fix into that branch.
 - Include naturally symmetric features in the same PR.
 - Before starting the next task, confirm the previous PR is merged and main is clean.
-- After parallel subagent merges, pull main and verify the integrated state before the next round.
+- After the user merges parallel subagent PRs, pull main and verify the integrated state before the next round.
 - After subagent branch operations, check the working-directory state — branch switches affect the running dev server.
 
 ## Branch Conventions
@@ -72,21 +72,19 @@ After branching, reapply any local config changes — `just branch` starts from 
 
 Local cleanup after merge (remote branches are kept): `git branch | grep 'feature/issue-' | xargs git branch -D`
 
-## PR Creation and Merge
+## PR Creation
 
 EVERY PR body MUST contain `Closes #N` — title/commit references do NOT close issues. No exceptions.
 
 1. Run full test suite: `just test-all` — not just type-check.
 2. Push: `git push -u origin feature/issue-{number}-{description}`
 3. Create PR: title `"Description (Issue #{number})"`, head = branch, base = `main`, body with summary, testing notes, and `Closes #{number}`.
-4. Merge: `merge_method: "squash"`. Never `--delete-branch` — remote branches retained for audit.
-5. Proactively create and merge once tests pass — do not wait to be asked.
+4. Never merge: merging is reserved to the user; stop at the open PR.
+5. When the user merges: squash, never `--delete-branch` — remote branches retained for audit.
 
 ```bash
 # CLI fallback
 gh pr create --title "Description (Issue #{number})" --body "..."
-gh pr merge {number} --squash
-# DO NOT use --delete-branch
 ```
 
 Multiple closes: one per line — `Closes #123, #124` only closes the first. Multi-phase work shares one PR — list all `Closes #N` lines.
@@ -108,7 +106,6 @@ Default: `owner: "kaybenleroll"`, `repo: "gamebook_helper"`. Prefer MCP; use `gh
 | Create PR | `mcp__github__create_pull_request` | `title, head, base, body` |
 | List PRs | `mcp__github__list_pull_requests` | `state?, head?` |
 | View PR | `mcp__github__get_pull_request` | `pull_number` |
-| Merge PR | `mcp__github__merge_pull_request` | `pull_number, merge_method?` |
 | PR files | `mcp__github__get_pull_request_files` | `pull_number` |
 | PR status | `mcp__github__get_pull_request_status` | `pull_number` |
 | Create branch | `mcp__github__create_branch` | `branch, from_branch?` |

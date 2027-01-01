@@ -7,10 +7,10 @@
 - **`Closes #N` must appear in the PR body** — one per line. Example: `Closes #2987`
   - `(#NNN)` in the PR title does **NOT** auto-close issues — only `Closes #N` in the body does
   - Comma-separated chains (e.g. `Closes #1, #2`) only close the first issue — use one line per issue
-- **Merge method: squash** — always pass `--squash` to `gh pr merge` or `merge_method: "squash"` via API
-- **Never `--delete-branch`** when merging — remote branches are preserved intentionally
+- **Never merge: merging is reserved to the user; stop at the open PR.**
+- When the user merges: squash, never `--delete-branch` — remote branches are preserved intentionally
 - **Never commit directly to main** — all work goes on a feature branch
-- **Push all commits to remote before squash-merging** — local-only commits are silently lost
+- **Push all commits to remote before reporting the PR** — local-only commits are silently lost in a squash merge
 
 ## Before Creating Any GitHub Issue
 

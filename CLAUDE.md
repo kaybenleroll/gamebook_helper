@@ -79,3 +79,6 @@ All app commands run via `podman exec gamebook-app <cmd>` — never on the host.
 - Analyse systematic failures before re-running expensive experiments
 - Spec files go in git-tracked `docs/`, not `.scratch/`; name handoffs `.scratch/{topic}_handoff_YYYY-MM-DD.md`; verify `.scratch/` docs against code before putting them in subagent prompts
 - Before treating a file as stale or removing a structure, check git history, hooks and compose files; if its purpose is unclear, file an issue first
+- Merging is reserved to the user, who tests by hand first: stop at the open PR.
+- Merge blocker for `/check-and-merge-prs`: no PR merges until the user has said they hand-tested it.
+- No `isolation: "worktree"` on Agent calls.
